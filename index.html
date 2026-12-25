@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noimageindex">
 <title>From Seoul to Savannah</title>
-<meta name="claude:search" content="An online family cookbook app with 101 recipes: Korean, Japanese, Southern, international and desserts. Browse illustrated recipe cards, search, save favorites, scale servings, build a shopping list, and cook step by step with timers. Bright red, white and yolk yellow with drawn dishes. Also called a recipe book or recipe guide.">
+<meta name="claude:search" content="An online family cookbook app with 101 recipes: Korean, Japanese, Southern, international and desserts. Browse illustrated recipe cards, add your own recipes with a form, search, save favorites, scale servings, build a shopping list, and cook step by step with timers. Bright red, white and yolk yellow with drawn dishes. Also called a recipe book or recipe guide.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Hahmlet:wght@700;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1b1112);--ink:light-dark(#241315,#fbeeea);--mute:light-dark(#6b5355,#c9adaa);--line:light-dark(#ecdcda,#46302f);--soft:light-dark(#fdeeec,#2b1b1c);--red:#c9202b;--link:light-dark(#b51722,#ff9a94);--yolk:#ffc93c;--k:#c9202b;--j:#28478c;--s:#f0a92b;--w:#1d7c74;--d:#f2a3b8}
@@ -28,7 +28,7 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;
 .row{display:flex;flex-wrap:wrap;gap:10px}
 @media(min-width:680px){.hero{grid-template-columns:1.15fr 1fr;min-height:520px}.hero img{order:2;height:100%;max-height:620px}.hero div{padding-left:max(4vw,calc((100vw - 1240px)/2 + 4vw))}}
 </style>
-<header class="hero"><img src="garden.jpg" alt="Portrait in a garden of red flowers beside a white porch"><div><h1>From Seoul to Savannah</h1><p>101 recipes for my sister-in-law, who loves Korean and Japanese cooking and never skips dessert.</p><span class="row"><a class="btn" href="#recipes">Start cooking</a><button class="btn alt" id="lucky">Pick one for me</button></span></div></header>
+<header class="hero"><img src="garden.jpg" alt="Portrait in a garden of red flowers beside a white porch"><div><h1>From Seoul to Savannah</h1><p>101 recipes for my sister-in-law, who loves Korean and Japanese cooking and never skips dessert.</p><span class="row"><a class="btn" href="#recipes">Start cooking</a><a class="btn alt" href="#add-recipe">Add a recipe</a><button class="btn alt" id="lucky">Pick one for me</button></span></div></header>
 <style>
 .hers{background:var(--yolk);color:#241315}.hers .wrap{padding-block:34px;display:grid;gap:22px;align-items:center}
 .hers h2{font-size:clamp(28px,4vw,40px)}.hers .txt{display:grid;gap:14px;justify-items:start}
@@ -39,6 +39,8 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;
 <style>
 .bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:12px 10px}
 .bar input{width:100%;height:48px;border-radius:99px;border:2px solid var(--line);background:var(--soft);padding:0 20px;font-size:17px}
+.find{display:flex;gap:10px}.find .btn{flex:none;padding-inline:18px}@media(max-width:480px){.find .btn{padding-inline:14px;font-size:16px}.bar input{padding-inline:16px;font-size:16px}}
+.pic img{width:100%;height:100%;object-fit:cover;transition:transform .3s}.card a:hover img{transform:scale(1.05)}
 .bar input::placeholder{color:var(--mute)}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 3px 2px;scrollbar-width:none}
 .chips button{flex:none;padding:0 16px;border-radius:99px;font-weight:600;background:var(--soft)}
@@ -54,7 +56,7 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;
 .heart svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2}.heart[aria-pressed=true] svg{fill:currentColor}
 .none{padding:44px 0;font-size:18px}
 </style>
-<div class="bar" id="recipes"><div class="wrap"><input id="q" type="search" placeholder="Search a dish or an ingredient" aria-label="Search a dish or an ingredient" autocomplete="off"><div class="chips" id="chips"></div></div></div>
+<div class="bar" id="recipes"><div class="wrap"><div class="find"><input id="q" type="search" placeholder="Search a dish or an ingredient" aria-label="Search a dish or an ingredient" autocomplete="off"><a class="btn" href="#add-recipe">+ Add recipe</a></div><div class="chips" id="chips"></div></div></div>
 <div id="list"></div>
 <style>.foot{margin-top:56px;background:var(--red);color:#fff}.foot .wrap{padding-block:34px;display:grid;gap:12px}.foot h2{font-size:28px}.foot p{max-width:68ch}.foot a{color:#fff}</style>
 <footer class="foot"><div class="wrap"><h2>How these made the book</h2><p>Nearly every dish comes from a list of reader favorites or top-rated recipes. Each page names the list and links to it. The recipes themselves were written fresh for this book, so those star ratings belong to the linked versions, not to these.</p><p>Use a thermometer: poultry 165°F, ground meat 160°F, whole cuts of beef, pork and lamb 145°F with a 3-minute rest, fish 145°F. These are the <a href="https://www.foodsafety.gov/print/pdf/node/10">US food safety guidelines</a>.</p></div></footer>
@@ -62,9 +64,9 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;
 <style>
 #one .top{color:#fff}#one .top .wrap{padding-block:14px 26px;display:grid;gap:14px}
 .top .btn.alt{padding-inline:16px;min-height:44px}.top .tools{display:flex;justify-content:space-between;gap:8px}
-.top svg.art{width:min(62vw,300px);margin:auto}.top h1{font-size:clamp(34px,6vw,58px)}.nat{font-size:20px}.top p{font-size:18px;max-width:52ch}
+.top .art{width:min(62vw,300px);margin:auto}.top img.art{aspect-ratio:1;object-fit:cover;border-radius:14px}.top h1{font-size:clamp(34px,6vw,58px)}.nat{font-size:20px}.top p{font-size:18px;max-width:52ch}
 .facts{display:flex;flex-wrap:wrap;gap:6px 20px;font-weight:700}
-@media(min-width:680px){#one .top .wrap{grid-template-columns:1.3fr 1fr;align-items:center}.top .tools{grid-column:1/-1}.top svg.art{grid-column:2;grid-row:2;width:100%;max-width:360px}}
+@media(min-width:680px){#one .top .wrap{grid-template-columns:1.3fr 1fr;align-items:center}.top .tools{grid-column:1/-1}.top .art{grid-column:2;grid-row:2;width:100%;max-width:360px}}
 .cols{display:grid;gap:34px;padding-block:28px}@media(min-width:760px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:52px}}
 .cols h2{font-size:28px;margin-bottom:12px}.cols h3{font:700 17px Figtree,system-ui,sans-serif;margin:18px 0 4px}
 .seg{display:inline-flex;background:var(--soft);border-radius:99px;margin-bottom:8px}.seg button{min-width:52px;border-radius:99px;font-weight:700}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
@@ -94,6 +96,18 @@ textarea{width:100%;min-height:110px;border:2px solid var(--line);border-radius:
 nav{position:fixed;z-index:10;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0)}
 nav a{flex:1;max-width:190px;text-align:center;padding:18px 4px;text-decoration:none;color:var(--mute);font-weight:700;font-size:16px;border-top:4px solid transparent}nav a.on{color:var(--link);border-color:currentColor}
 </style>
+<style>
+#form form{display:grid;gap:22px}#form h1{font-size:clamp(34px,6vw,48px)}#form h2{font-size:26px}
+.f{display:grid;gap:6px;font-weight:700;align-content:start}.f input,.f select,.f textarea,.li input,.li select,.li textarea{font-weight:400;width:100%;min-height:50px;border:2px solid var(--line);border-radius:12px;background:var(--soft);padding:10px 14px;font-size:16px;color:var(--ink)}
+.f textarea,.li textarea{min-height:78px}.f input[type=file]{padding:11px}
+select{appearance:none;background:var(--soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 7l6 6 6-6' fill='none' stroke='%23b04a50' stroke-width='2.5'/%3E%3C/svg%3E") no-repeat right 10px center/16px!important;padding-right:32px!important}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(min-width:680px){.duo{grid-template-columns:repeat(3,1fr)}}
+.li{display:grid;gap:8px;padding:12px 0;border-bottom:1px solid var(--line);align-items:start}.li.i{grid-template-columns:84px 1fr 44px}.li.i input{grid-column:1/-1;grid-row:2}
+@media(min-width:680px){.li.i{grid-template-columns:100px 150px 1fr 44px}.li.i input{grid-column:3;grid-row:1}}.li.s{grid-template-columns:28px 1fr 44px}.li.s b{font:800 24px/50px Hahmlet,Georgia,serif;color:var(--link)}
+.x{width:44px;min-height:50px;font-size:24px;color:var(--mute);border-radius:12px}.err{background:var(--yolk);color:#241315;padding:14px 18px;border-radius:12px;font-weight:700}
+#ph{width:160px;aspect-ratio:1;object-fit:cover;border-radius:14px}
+</style>
+<main id="form" class="wrap" hidden style="padding-block:28px;max-width:860px"></main>
 <div id="cook" role="dialog" aria-modal="true" aria-label="Cook mode" hidden></div><div id="timers" aria-live="polite"></div>
 <nav aria-label="Main"><a href="#recipes" id="n1">Recipes</a><a href="#saved" id="n2">Saved</a><a href="#shopping" id="n3">Shopping list</a></nav>
 <script type="text/plain" id="data">
@@ -2122,12 +2136,12 @@ nav a{flex:1;max-width:190px;text-align:center;padding:18px 4px;text-decoration:
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('sts-'+k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem('sts-'+k,JSON.stringify(v))}catch{}};
 // ---- recipes: "=" header, ">" intro, "-" ingredient, "@" ingredient group, "*" step, "!" tip
-const R=[];
+const R=[],tick={};
 for(const l of $('data').textContent.trim().split('\n')){const t=l.slice(l[0]=='='?1:2).trim(),r=R[R.length-1];
  if(l[0]=='='){const[id,name,nat,reg,type,serves,time,active,level,src,x,art]=t.split('|');R.push({id,name,nat,reg,type,serves,time:+time,active:+active,level,src,rate:/\d/.test(x)?x:'',hot:x=='s'||x=='vs',veg:x=='v'||x=='vs'||type=='dessert',art,ing:[],steps:[]})}
  else if(l[0]=='>')r.intro=t;else if(l[0]=='-')r.ing.push({t});else if(l[0]=='@')r.ing.push({h:t});else if(l[0]=='*')r.steps.push(t);else if(l[0]=='!')r.tip=t}
 const by=Object.fromEntries(R.map(r=>[r.id,r])),chap=r=>r.type=='dessert'?'D':r.reg;
-const C={K:['Korea','Bubbling stews, sizzling barbecue and plenty of kimchi.','--k'],J:['Japan','Rice bowls, noodles, crisp cutlets and careful, quiet flavors.','--j'],S:['The South','Cast iron, buttermilk and Sunday dinner.','--s'],W:['Around the world','One famous dish at a time, from Naples to Bangkok.','--w'],D:['Dessert','Twenty-six sweet things, from mochi to peach cobbler.','--d']};
+const C={K:['Korea','Bubbling stews, sizzling barbecue and plenty of kimchi.','--k'],J:['Japan','Rice bowls, noodles, crisp cutlets and careful, quiet flavors.','--j'],S:['The South','Cast iron, buttermilk and Sunday dinner.','--s'],W:['Around the world','One famous dish at a time, from Naples to Bangkok.','--w'],D:['Dessert','Sweet things, from mochi to peach cobbler.','--d']};
 const SRC={H:['','From her own handwritten card. The card lists ingredients and the oven temperature only, so the directions were added for this book.'],
 M:['https://maangchi.com/recipes','It is on Maangchi’s all-time most popular list.'],B:['https://www.beyondkimchee.com/best-korean-recipes/','It is one of Beyond Kimchee’s most popular recipes with readers.'],
 J:['https://www.justonecookbook.com/tags/most-popular/','It is a reader favorite at Just One Cookbook.'],J2:['https://www.justonecookbook.com/tags/most-popular/','Just One Cookbook names it among its reader favorites.'],
@@ -2204,6 +2218,13 @@ ice:()=>ci(0,0,58,'#f4f8fb')+pts(26,12,52).map(p=>ci(p[0],p[1],7,'#fff','stroke=
 const V={b:()=>ci(0,0,82,vc||'#fff')+ci(0,0,82,'none','stroke="#0001" stroke-width="3"')+ci(0,0,70,'#0002'),p:()=>ci(0,0,86,vc||'#fff')+ci(0,0,66,'none',`stroke="${vc?'#fff3':'#0001'}" stroke-width="3"`),k:()=>rc(-12,60,24,60,10,'#1c1a1b','transform="rotate(-45)"')+ci(0,0,82,'#1c1a1b')+ci(0,0,72,'#383335'),o:()=>rc(-98,-16,196,32,14,vc)+ci(0,0,84,vc)+ci(0,0,84,'none','stroke="#fff3" stroke-width="3"')+ci(0,0,71,'#0004'),w:()=>rc(-84,-66,168,136,18,'#c98f50')+rc(-84,-70,168,134,18,'#e2b073')+[-40,-6,30].map(y=>ln(`M-74 ${y}Q0 ${y+8} 74 ${y-3}`,'#c98f5088',2)).join(''),s:()=>rc(-94,-14,188,28,10,vc)+rc(-82,-66,164,132,16,vc)+rc(-70,-54,140,108,10,'#0004')};
 const cl=v=='s'?rc(-68,-52,136,104,8,'#000'):v=='w'?rc(-84,-70,168,134,18,'#000'):ci(0,0,v=='p'?84:69,'#000');
 return `<svg class="art" viewBox="-110 -110 220 220" aria-hidden="true"><defs><clipPath id="${P}">${cl}</clipPath></defs><g transform="translate(5 9)" fill="#0003">${v=='w'?rc(-84,-66,168,136,18,'#0003'):v=='s'?rc(-82,-64,164,132,16,'#0003'):ci(0,0,85,'#0003')}</g>${V[v]()}<g clip-path="url(#${P})"><g transform="scale(${v=='p'?1.18:v=='w'?1.12:1})">${parts.map(([t,c])=>L[t](c)).join('')}</g></g></svg>`};
+// ---- pictures: her own photo, then a generated picture, then the drawing
+const IMG=new Set(''.split(' '));
+const pic=(r,cls)=>r.photo?`<img class="${cls?'art':''}" src="${esc(r.photo)}" alt="">`:IMG.has(r.id)?`<img class="${cls?'art':''}" src="img/${r.id}.jpg" alt="" ${cls?'':'loading="lazy" decoding="async"'}>`:dish(r,cls);
+// ---- her own recipes
+const A0={K:'b;base #c23a1e;chunk #fff6e6;ring',J:'b;rice;slice #8a4a1f;ring',S:'k;base #c9662f;chunk #f0d59a;leaf #4c8a3a',W:'p;noodle #f0d59a;chunk #c5341e;leaf #3e7d3a',D:'p;cookie #c98d4e'};
+const own=o=>({nat:'',tip:'',src:'O',rate:'',...o,own:1,hot:!!o.hot,veg:!!o.veg||o.type=='dessert',art:A0[o.type=='dessert'?'D':o.reg]});
+let mine=load('mine',[]);const addOwn=o=>{const r=own(o),i=R.findIndex(x=>x.id==o.id);i<0?R.push(r):R[i]=r;by[o.id]=r;tick[o.id]={}};
 // ---- amounts
 const num=s=>s.split(' ').reduce((a,p)=>a+(p.includes('/')?p.split('/')[0]/p.split('/')[1]:+p),0),FR=[[0,''],[.125,'1/8'],[.25,'1/4'],[.333,'1/3'],[.375,'3/8'],[.5,'1/2'],[.625,'5/8'],[.667,'2/3'],[.75,'3/4'],[.875,'7/8'],[1,'']];
 const nice=x=>{if(x<.09)return'a pinch of';let w=Math.floor(x+1e-6),r=x-w,b=FR.reduce((a,q)=>Math.abs(q[0]-r)<Math.abs(a[0]-r)?q:a);if(b[0]==1){w++;b=FR[0]}if(!w&&!b[1])b=FR[1];return[w||'',b[1]].filter(String).join(' ')};
@@ -2214,25 +2235,56 @@ const TM=/(\d+(?: \d\/\d)?)(?: to (\d+(?: \d\/\d)?))? (second|minute|hour)s?/g;
 const tms=s=>[...s.matchAll(TM)].map(m=>[num(m[1])*{second:1,minute:60,hour:3600}[m[3]],m[1]+{second:' sec',minute:' min',hour:' hr'}[m[3]]]).filter((t,i,a)=>t[0]>=30&&t[0]<=14400&&a.findIndex(b=>b[0]==t[0])==i).map(t=>`<button class="tm" data-sec="${t[0]}">Start ${t[1]} timer</button>`).join('');
 // ---- state
 let fav=load('fav',[]),shop=load('shop',[]),notes=load('notes',{}),scale=1,filt='all',query='',cur=null,step=0,showIng=false,back=0;
-const tick={};
+mine.forEach(addOwn);
 const heart=r=>`<button class="heart" data-fav="${r.id}" aria-pressed="${fav.includes(r.id)}" aria-label="Save ${esc(r.name)}"><svg viewBox="0 0 24 24"><path d="M12 20C2 13 3 5 8 5q3 0 4 3 1-3 4-3c5 0 6 8-4 15Z"/></svg></button>`;
-const card=r=>`<article class="card"><a href="#${r.id}"><div class="pic" style="background:var(${C[chap(r)][2]})">${dish(r)}</div><h3>${esc(r.name)}</h3><small>${dur(r.time)}, ${r.level.toLowerCase()}${r.hot?', spicy':''}</small></a>${heart(r)}</article>`;
-const F=[['all','All 101'],['K','Korean'],['J','Japanese'],['S','Southern'],['W','World'],['D','Desserts'],['quick','30 min or less'],['easy','Easy'],['hot','Spicy'],['veg','Meatless']];
+const card=r=>`<article class="card"><a href="#${r.id}"><div class="pic" style="background:var(${C[chap(r)][2]})">${pic(r)}</div><h3>${esc(r.name)}</h3><small>${dur(r.time)}, ${r.level.toLowerCase()}${r.hot?', spicy':''}${r.own?', added by me':''}</small></a>${heart(r)}</article>`;
+const F=[['all','All'],['K','Korean'],['J','Japanese'],['S','Southern'],['W','World'],['D','Desserts'],['quick','30 min or less'],['easy','Easy'],['hot','Spicy'],['veg','Meatless'],['own','Added by me']];
 const hay=r=>r.hay??=[r.name,r.nat,r.intro,C[r.reg][0],{K:'korean',J:'japanese',S:'southern',W:'international'}[r.reg],r.type,...r.ing.map(i=>i.t||'')].join(' ').toLowerCase();
 const list=()=>{const ws=query.toLowerCase().split(/\s+/).filter(Boolean),sv=location.hash=='#saved';
- const rs=R.filter(r=>(!sv||fav.includes(r.id))&&(filt=='all'||(filt=='quick'?r.time<=30:filt=='easy'?r.level=='Easy':filt=='hot'?r.hot:filt=='veg'?r.veg:filt=='D'?r.type=='dessert':r.reg==filt))&&ws.every(w=>hay(r).includes(w)));
+ const rs=R.filter(r=>(!sv||fav.includes(r.id))&&(filt=='all'||(filt=='quick'?r.time<=30:filt=='easy'?r.level=='Easy':filt=='hot'?r.hot:filt=='veg'?r.veg:filt=='own'?r.own:filt=='D'?r.type=='dessert':r.reg==filt))&&ws.every(w=>hay(r).includes(w)));
  $('chips').innerHTML=F.map(f=>`<button data-f="${f[0]}" aria-pressed="${f[0]==filt}">${f[1]}</button>`).join('');
- $('list').innerHTML=rs.length?Object.keys(C).map(k=>{const x=rs.filter(r=>chap(r)==k);return x.length?`<section class="chap"><div class="wrap"><h2>${C[k][0]}</h2><p>${C[k][1]}</p><div class="grid">${x.map(card).join('')}</div></div></section>`:''}).join(''):`<div class="wrap none">${sv&&!fav.length?'Nothing saved yet. Tap the heart on any recipe and it will show up here.':'No recipe matches that. Try one ingredient, such as shrimp or tofu, or choose All 101.'}</div>`};
-const one=r=>{const c=chap(r),light=c=='S'||c=='D',s=SRC[r.src],T=tick[r.id]??={};
- $('one').innerHTML=`<div class="top" style="background:var(${C[c][2]});${light?'color:#241315':''}"><div class="wrap"><div class="tools"><button class="btn alt" id="bk">All recipes</button><button class="btn alt" data-fav="${r.id}" aria-pressed="${fav.includes(r.id)}">${fav.includes(r.id)?'Saved':'Save'}</button></div>${dish(r,'x')}<div style="display:grid;gap:14px;justify-items:start"><h1>${esc(r.name)}</h1>${r.nat?`<span class="nat">${esc(r.nat)}</span>`:''}<p>${esc(r.intro)}</p><div class="facts"><span>${dur(r.time)} total</span><span>${dur(r.active)} hands-on</span><span>${/\D/.test(r.serves)?'Makes '+r.serves:'Serves '+r.serves}</span><span>${r.level}</span>${r.hot?'<span>Spicy</span>':''}</div><button class="btn" id="go" ${light?'style="background:#241315;color:#fff"':''}>Cook step by step</button></div></div></div>
+ $('list').innerHTML=rs.length?Object.keys(C).map(k=>{const x=rs.filter(r=>chap(r)==k);return x.length?`<section class="chap"><div class="wrap"><h2>${C[k][0]}</h2><p>${C[k][1]}</p><div class="grid">${x.map(card).join('')}</div></div></section>`:''}).join(''):`<div class="wrap none">${filt=='own'&&!mine.length?'No recipes of your own yet. Tap “+ Add recipe” to write your first one.':sv&&!fav.length?'Nothing saved yet. Tap the heart on any recipe and it will show up here.':'No recipe matches that. Try one ingredient, such as shrimp or tofu, or choose All.'}</div>`};
+const one=r=>{const c=chap(r),light=c=='S'||c=='D',s=SRC[r.src]||['','You added this recipe.'],T=tick[r.id]??={};
+ $('one').innerHTML=`<div class="top" style="background:var(${C[c][2]});${light?'color:#241315':''}"><div class="wrap"><div class="tools"><button class="btn alt" id="bk">All recipes</button><button class="btn alt" data-fav="${r.id}" aria-pressed="${fav.includes(r.id)}">${fav.includes(r.id)?'Saved':'Save'}</button></div>${pic(r,'x')}<div style="display:grid;gap:14px;justify-items:start"><h1>${esc(r.name)}</h1>${r.nat?`<span class="nat">${esc(r.nat)}</span>`:''}<p>${esc(r.intro)}</p><div class="facts"><span>${dur(r.time)} total</span><span>${dur(r.active)} hands-on</span><span>${/\D/.test(r.serves)?'Makes '+r.serves:'Serves '+r.serves}</span><span>${r.level}</span>${r.hot?'<span>Spicy</span>':''}</div><button class="btn" id="go" ${light?'style="background:#241315;color:#fff"':''}>Cook step by step</button></div></div></div>
  <div class="wrap cols"><section><h2>Ingredients</h2><div class="seg" role="group" aria-label="Batch size">${[[.5,'½×'],[1,'1×'],[2,'2×'],[3,'3×']].map(m=>`<button data-m="${m[0]}" aria-pressed="${scale==m[0]}">${m[1]}</button>`).join('')}</div>
  ${scale!=1?`<p class="small">Makes ${String(r.serves).replace(/^\d+/,x=>nice(x*scale))}${/\D/.test(r.serves)?'':' servings'}. Any amounts and pan sizes named in the steps are for the 1× recipe, and cooking times may change.</p>`:''}
  <ul class="ing">${r.ing.map((i,k)=>i.h?`<li><h3>${esc(i.h)}</h3></li>`:`<li><label><input type="checkbox" id="i${k}" data-i="${k}" ${T[k]?'checked':''}><span>${esc(amt(i.t,scale))}</span></label></li>`).join('')}</ul>
  <button class="btn" id="add" style="margin-top:18px">Add to shopping list</button>${r.src=='H'?'<img class="orig" src="card.jpg" alt="The original handwritten recipe card">':''}</section>
  <section><h2>Directions</h2><ol class="steps">${r.steps.map(t=>`<li><div>${esc(t)}<div>${tms(t)}</div></div></li>`).join('')}</ol>${r.tip?`<div class="tip"><b>Chef’s tip</b>${esc(r.tip)}</div>`:''}
  <h2 id="nt">My notes</h2><textarea id="note" aria-labelledby="nt" placeholder="What did you change? Who loved it?">${esc(notes[r.id]||'')}</textarea>
- <p class="why">${s[0]?`Why it made the book: ${s[1]}${r.rate?` Rating there: ${r.rate}.`:''} <a href="${s[0]}">See the list</a>. This version was written for this book.`:s[1]}</p></section></div>`;
+ <p class="why">${r.own?`</p><div class="row" style="margin-top:18px"><a class="btn" href="#add-recipe" data-edit="${r.id}">Edit this recipe</a><button class="btn alt" id="del">Delete</button></div><p>`:s[0]?`Why it made the book: ${s[1]}${r.rate?` Rating there: ${r.rate}.`:''} <a href="${s[0]}">See the list</a>. This version was written for this book.`:s[1]}</p></section></div>`;
 };
+// ---- add / edit form
+const opt=(a,v)=>a.map(o=>{const[k,t]=Array.isArray(o)?o:[o,o];return`<option value="${esc(k)}" ${String(k)==String(v)?'selected':''}>${esc(t)}</option>`}).join('');
+const QT=['','1/8','1/4','1/3','1/2','2/3','3/4','1','1 1/4','1 1/3','1 1/2','1 3/4','2','2 1/2','3','3 1/2','4','5','6','7','8','9','10','12','14','15','16','18','20','24'],
+UT=[['','(no unit)'],['tsp','teaspoon'],['tbsp','tablespoon'],'cup','oz','lb','g','ml','pinch','clove','can','package','slice','stick','bunch','piece'],
+TT_=[5,10,15,20,25,30,40,45,50,60,75,90,120,150,180,240,300,360,480,720,1440];
+let D=null,editing=null;
+const blank=()=>({name:'',reg:'K',type:'main',serves:'4',time:30,active:15,level:'Easy',hot:0,veg:0,intro:'',tip:'',rows:[{},{},{}],steps:['',''],photo:''});
+const sel=(k,l,o)=>`<label class="f">${l}<select id="f-${k}" data-k="${k}">${opt(o,D[k])}</select></label>`;
+const near=(a,v)=>a.includes(v)?a:[...a,v].sort((x,y)=>x-y);
+const form=()=>{$('form').innerHTML=`<form novalidate><h1>${editing?'Edit recipe':'Add a recipe'}</h1>
+ <label class="f">Recipe name<input id="f-name" data-k="name" maxlength="80" placeholder="Grandma’s kimchi pancakes" value="${esc(D.name)}"></label>
+ <div class="duo">${sel('reg','Cuisine',[['K','Korean'],['J','Japanese'],['S','Southern'],['W','Around the world']])}${sel('type','Type of dish',[['main','Main dish'],['side','Side dish'],['soup','Soup or stew'],['dessert','Dessert'],['breakfast','Breakfast'],['snack','Snack'],['drink','Drink']])}${sel('serves','Serves',[...new Set(['1','2','3','4','5','6','8','10','12','16','24','36',D.serves])])}
+ ${sel('time','Total time',near(TT_,+D.time).map(m=>[m,dur(m)]))}${sel('active','Hands-on time',near(TT_,+D.active).map(m=>[m,dur(m)]))}${sel('level','Difficulty',['Easy','Medium','Tricky'])}${sel('hot','Spicy?',[[0,'Not spicy'],[1,'Spicy']])}${sel('veg','Meatless?',[[0,'Has meat or fish'],[1,'Meatless']])}</div>
+ <label class="f">Photo (optional)<input type="file" id="f-photo" accept="image/*"></label>${D.photo?`<div class="row"><img id="ph" src="${esc(D.photo)}" alt="Your photo"><button type="button" class="btn alt" id="nophoto">Remove photo</button></div>`:''}
+ <label class="f">Short description (optional)<textarea id="f-intro" data-k="intro" placeholder="What makes it special?">${esc(D.intro)}</textarea></label>
+ <section><h2>Ingredients</h2>${D.rows.map((x,i)=>`<div class="li i"><select aria-label="Amount ${i+1}" id="q${i}" data-r="${i}" data-p="q">${opt(QT.concat(x.q&&!QT.includes(x.q)?[x.q]:[]).map(q=>[q,q||'Qty']),x.q||'')}</select><select aria-label="Unit ${i+1}" id="u${i}" data-r="${i}" data-p="u">${opt(UT,x.u||'')}</select><input aria-label="Ingredient ${i+1}" id="t${i}" data-r="${i}" data-p="t" placeholder="Ingredient, such as flour" value="${esc(x.t||'')}"><button type="button" class="x" data-xr="${i}" aria-label="Remove ingredient ${i+1}">×</button></div>`).join('')}<button type="button" class="btn alt" id="morei" style="margin-top:14px">+ Add ingredient</button></section>
+ <section><h2>Directions</h2><p class="small">Write a time, such as “bake 20 minutes”, and a timer button appears by itself.</p>${D.steps.map((x,i)=>`<div class="li s"><b>${i+1}</b><textarea aria-label="Step ${i+1}" id="st${i}" data-st="${i}" placeholder="${i?'Then what?':'What do you do first?'}">${esc(x)}</textarea><button type="button" class="x" data-xs="${i}" aria-label="Remove step ${i+1}">×</button></div>`).join('')}<button type="button" class="btn alt" id="mores" style="margin-top:14px">+ Add step</button></section>
+ <label class="f">Your tip (optional)<textarea id="f-tip" data-k="tip" placeholder="A secret worth passing on">${esc(D.tip)}</textarea></label>
+ <p class="err" id="ferr" role="alert" hidden></p><div class="row"><button class="btn" id="fsave">Save recipe</button><button type="button" class="btn alt" id="fcancel">Cancel</button></div>
+ <p class="small">Recipes you add stay in this browser on this device. Copy a backup to move them to another phone or computer.</p></form>
+ <section style="margin-top:28px;display:grid;gap:12px"><h2>Backup</h2><div class="row"><button class="btn alt" id="bkup" ${mine.length?'':'disabled style="opacity:.5"'}>Copy backup of my recipes</button></div><label class="f">Restore from a backup<textarea id="rest" placeholder="Paste the backup text here"></textarea></label><div><button class="btn alt" id="dorest">Restore</button></div><p id="rmsg" role="status"></p></section>`};
+const keep=()=>{if(!editing)save('draft',{...D,photo:''})};
+const fail=(m,id)=>{$('ferr').textContent=m;$('ferr').hidden=false;$(id)?.focus()};
+const parseRow=t=>{const m=t.match(/^(\d+ \d\/\d|\d+\/\d|\d+)\s+(.*)$/);if(!m)return{t};const u=m[2].match(/^(tsp|tbsp|cup|oz|lb|g|ml|pinch|clove|can|package|slice|stick|bunch|piece)(?:e?s)?\s+(.*)$/);return u?{q:m[1],u:u[1],t:u[2]}:{q:m[1],t:m[2]}};
+const many=(q,u)=>!u||/^(tsp|tbsp|oz|lb|g|ml)$/.test(u)||num(q)<=1?u:u+(/ch$/.test(u)?'es':'s');
+const submit=()=>{const ing=D.rows.filter(x=>x.t?.trim()).map(x=>({t:[x.q,x.q?many(x.q,x.u):x.u,x.t.trim()].filter(Boolean).join(' ')})),steps=D.steps.map(x=>x.trim()).filter(Boolean);
+ if(!D.name.trim())return fail('Give your recipe a name first.','f-name');if(!ing.length)return fail('Add at least one ingredient.','t0');if(!steps.length)return fail('Add at least one step.','st0');
+ const o={id:editing||'mine-'+Date.now().toString(36),name:D.name.trim(),reg:D.reg,type:D.type,serves:D.serves,time:+D.time,active:Math.min(+D.active,+D.time),level:D.level,hot:+D.hot,veg:+D.veg,intro:D.intro.trim(),tip:D.tip.trim(),photo:D.photo,ing,steps};
+ const next=mine.filter(x=>x.id!=o.id).concat(o);try{localStorage.setItem('sts-mine',JSON.stringify(next))}catch{return fail(D.photo?'This browser is out of space. Remove the photo and try again.':'This browser would not save the recipe. Check that it is not in private mode.','fsave')}
+ mine=next;addOwn(o);if(!editing)save('draft',null);D=null;editing=null;cur=null;location.hash=o.id};
+const shrink=f=>new Promise((ok,no)=>{const i=new Image,u=URL.createObjectURL(f);i.onload=()=>{const c=document.createElement('canvas'),k=Math.min(i.width,i.height),z=Math.min(560,k);c.width=c.height=z;c.getContext('2d').drawImage(i,(i.width-k)/2,(i.height-k)/2,k,k,0,0,z,z);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.76))};i.onerror=no;i.src=u});
 const shopv=()=>{const g={};shop.forEach((x,i)=>(g[x.r]??=[]).push([x,i]));
  $('shop').innerHTML=`<h1 style="font-size:40px;margin-bottom:16px">Shopping list</h1>${shop.length?`<div class="row"><button class="btn" id="copy">Copy list</button><button class="btn alt" id="clr">Clear checked</button><button class="btn alt" id="clrall">Clear all</button></div>${Object.entries(g).map(([n,a])=>`<h2 style="font-size:23px;margin:28px 0 4px">${esc(n)}</h2><ul class="ing">${a.map(([x,i])=>`<li><label><input type="checkbox" id="s${i}" data-s="${i}" ${x.d?'checked':''}><span>${esc(x.t)}</span></label></li>`).join('')}</ul>`).join('')}`:'<p>Your list is empty. Open a recipe and tap “Add to shopping list”.</p>'}`};
 const cook=()=>{const r=cur,n=r.steps.length;document.body.classList.add('cooking');$('cook').hidden=false;document.body.style.overflow='hidden';
@@ -2243,15 +2295,22 @@ let TT=[],ac;const beep=()=>{try{for(let i=0;i<4;i++){const o=ac.createOscillato
 const drawT=()=>{$('timers').innerHTML=TT.map((t,i)=>{const s=Math.max(0,Math.ceil((t.end-Date.now())/1000));return`<button data-t="${i}" class="${s?'':'done'}">${esc(t.n)}: ${s?`${s>=3600?Math.floor(s/3600)+':':''}${String(Math.floor(s/60)%60).padStart(2,'0')}:${String(s%60).padStart(2,'0')} · Cancel`:'done · Dismiss'}</button>`}).join('')};
 setInterval(()=>{if(!TT.length)return;for(const t of TT)if(!t.rung&&t.end<=Date.now()){t.rung=1;beep()}drawT()},500);
 // ---- routes
-const route=()=>{const h=location.hash.slice(1),r=by[h];if(!$('cook').hidden)uncook();
- $('home').hidden=!!r||h=='shopping';$('one').hidden=!r;$('shop').hidden=h!='shopping';
- $('n1').className=!r&&h!='saved'&&h!='shopping'?'on':'';$('n2').className=h=='saved'?'on':'';$('n3').className=h=='shopping'?'on':'';
- if(r){if(cur!=r){scale=1;step=0}cur=r;one(r);scrollTo(0,0)}else if(h=='shopping'){shopv();scrollTo(0,0)}else{list();if(back){scrollTo(0,back);back=0}else if(h=='recipes'||h=='saved')$('recipes').scrollIntoView();else scrollTo(0,0)}};
+const route=()=>{const h=location.hash.slice(1),r=by[h],ad=h=='add-recipe';if(!$('cook').hidden)uncook();
+ $('form').hidden=!ad;$('home').hidden=!!r||h=='shopping'||ad;$('one').hidden=!r;$('shop').hidden=h!='shopping';
+ $('n1').className=!r&&!ad&&h!='saved'&&h!='shopping'?'on':'';$('n2').className=h=='saved'?'on':'';$('n3').className=h=='shopping'?'on':'';
+ if(r){if(cur!=r){scale=1;step=0}cur=r;one(r);scrollTo(0,0)}else if(ad){if(!D){editing=null;D=load('draft',null)||blank()}form();scrollTo(0,0)}else if(h=='shopping'){shopv();scrollTo(0,0)}else{list();if(back){scrollTo(0,back);back=0}else if(h=='recipes'||h=='saved')$('recipes').scrollIntoView();else scrollTo(0,0)}};
 addEventListener('hashchange',route);
-document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){if(by[a.hash.slice(1)])back=scrollY;else back=0;if(a.hash==location.hash){e.preventDefault();route()}return}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){if(a.hash=='#add-recipe'){const x=a.dataset.edit&&mine.find(m=>m.id==a.dataset.edit);if(x){editing=x.id;D={...blank(),...x,rows:x.ing.map(i=>parseRow(i.t)),steps:[...x.steps]}}else if(editing){editing=null;D=null}}
+ if(by[a.hash.slice(1)])back=scrollY;else back=0;if(a.hash==location.hash){e.preventDefault();route()}return}
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.f){filt=d.f;const x=$('chips').scrollLeft;list();$('chips').scrollLeft=x;$('chips').querySelector(`[data-f=${d.f}]`).focus();$('recipes').scrollIntoView()}
  else if(d.fav){const i=fav.indexOf(d.fav);i<0?fav.push(d.fav):fav.splice(i,1);save('fav',fav);b.setAttribute('aria-pressed',i<0);if(b.classList.contains('btn'))b.textContent=i<0?'Saved':'Save';else if(location.hash=='#saved')list()}
+ else if(d.xr){D.rows.splice(+d.xr,1);if(!D.rows.length)D.rows=[{}];keep();form();$('morei').focus()}else if(d.xs){D.steps.splice(+d.xs,1);if(!D.steps.length)D.steps=[''];keep();form();$('mores').focus()}
+ else if(b.id=='morei'){D.rows.push({});form();$('q'+(D.rows.length-1)).focus()}else if(b.id=='mores'){D.steps.push('');form();$('st'+(D.steps.length-1)).focus()}
+ else if(b.id=='nophoto'){D.photo='';form()}else if(b.id=='fcancel'){const e=editing;D=null;editing=null;if(!e)save('draft',null);location.hash=e||'recipes'}
+ else if(b.id=='del'){if(b.dataset.sure){mine=mine.filter(x=>x.id!=cur.id);save('mine',mine);fav=fav.filter(x=>x!=cur.id);save('fav',fav);R.splice(R.indexOf(cur),1);delete by[cur.id];location.hash='recipes'}else{b.dataset.sure=1;b.textContent='Tap again to delete for good'}}
+ else if(b.id=='bkup')navigator.clipboard.writeText(JSON.stringify(mine)).then(()=>b.textContent='Copied. Paste it into a note or email.',()=>b.textContent='Copying is blocked here')
+ else if(b.id=='dorest'){try{const a=JSON.parse($('rest').value).filter(x=>/^mine-[a-z0-9]+$/.test(x.id)&&x.name&&'KJSW'.includes(x.reg)&&Array.isArray(x.ing)&&Array.isArray(x.steps));if(!a.length)throw 0;const ids=a.map(x=>x.id),nx=mine.filter(x=>!ids.includes(x.id)).concat(a);localStorage.setItem('sts-mine',JSON.stringify(nx));mine=nx;a.forEach(addOwn);$('rmsg').textContent=a.length+(a.length==1?' recipe':' recipes')+' restored.'}catch{$('rmsg').textContent='That text is not a complete backup. Copy all of it and try again.'}}
  else if(d.m){scale=+d.m;one(cur);$('one').querySelector(`[data-m="${d.m}"]`).focus({preventScroll:true})}
  else if(d.sec){ac??=new(window.AudioContext||webkitAudioContext)();ac.resume?.();TT.push({n:cur.name,end:Date.now()+d.sec*1000});drawT()}
  else if(d.t){TT.splice(+d.t,1);drawT()}
@@ -2262,8 +2321,10 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');i
  else if(b.id=='add'){shop=shop.filter(x=>x.r!=cur.name).concat(cur.ing.filter((i,k)=>i.t&&!tick[cur.id][k]).map(i=>({r:cur.name,t:amt(i.t,scale),d:0})));save('shop',shop);b.textContent='Added to your list'}
  else if(b.id=='clr'){shop=shop.filter(x=>!x.d);save('shop',shop);shopv()}else if(b.id=='clrall'){shop=[];save('shop',shop);shopv()}
  else if(b.id=='copy')navigator.clipboard.writeText(shop.filter(x=>!x.d).map(x=>x.t).join('\n')).then(()=>b.textContent='Copied',()=>b.textContent='Copying is blocked here')});
-document.addEventListener('change',e=>{const d=e.target.dataset;if(d.i)tick[cur.id][d.i]=e.target.checked;if(d.s){shop[d.s].d=e.target.checked?1:0;save('shop',shop)}});
-document.addEventListener('input',e=>{if(e.target.id=='note'){notes[cur.id]=e.target.value;save('notes',notes)}if(e.target.id=='q'){if(!query)filt='all';query=e.target.value;list()}});
+document.addEventListener('submit',e=>{e.preventDefault();submit()});
+const fset=e=>{const d=e.target.dataset,v=e.target.value;if(!D)return;if(d.k)D[d.k]=v;else if(d.p)D.rows[d.r][d.p]=v;else if(d.st)D.steps[d.st]=v;else return;keep()};
+document.addEventListener('change',e=>{fset(e);if(e.target.id=='f-photo'&&e.target.files[0])shrink(e.target.files[0]).then(p=>{D.photo=p;form()},()=>fail('That picture could not be read. Try a JPG or PNG.','f-photo'));const d=e.target.dataset;if(d.i)tick[cur.id][d.i]=e.target.checked;if(d.s){shop[d.s].d=e.target.checked?1:0;save('shop',shop)}});
+document.addEventListener('input',e=>{fset(e);if(e.target.id=='note'){notes[cur.id]=e.target.value;save('notes',notes)}if(e.target.id=='q'){if(!query)filt='all';query=e.target.value;list()}});
 addEventListener('keydown',e=>{if($('cook').hidden)return;if(e.key=='Escape')uncook();if(e.key=='ArrowRight')$('cn').click();if(e.key=='ArrowLeft')$('cp').click();
  if(e.key=='Tab'){const q=[...$('cook').querySelectorAll('button:not(:disabled)')],i=q.indexOf(document.activeElement);if(e.shiftKey?i<=0:i==q.length-1){e.preventDefault();q[e.shiftKey?q.length-1:0].focus()}}});
 route();window.__R=R;window.__amt=amt;
