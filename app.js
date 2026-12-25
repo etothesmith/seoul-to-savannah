@@ -87,7 +87,7 @@ const cl=v=='s'?rc(-68,-52,136,104,8,'#000'):v=='w'?rc(-84,-70,168,134,18,'#000'
 return `<svg class="art" viewBox="-110 -110 220 220" aria-hidden="true"><defs><clipPath id="${P}">${cl}</clipPath></defs><g transform="translate(5 9)" fill="#0003">${v=='w'?rc(-84,-66,168,136,18,'#0003'):v=='s'?rc(-82,-64,164,132,16,'#0003'):ci(0,0,85,'#0003')}</g>${V[v]()}<g clip-path="url(#${P})"><g transform="scale(${v=='p'?1.18:v=='w'?1.12:1})">${parts.map(([t,c])=>{if(r.game)s=hash(t+c+'game');return L[t](c)}).join('')}</g></g></svg>`};
 // ---- pictures: her own photo, then a generated picture, then the drawing
 const IMG=new Set(PICS.split(' '));
-const pic=(r,cls)=>r.photo?`<img class="${cls?'art':''}" src="${esc(r.photo)}" alt="">`:IMG.has(r.id)?`<img class="${cls?'art':''}" src="img/${r.id}.jpg" alt="" ${cls?'':'loading="lazy" decoding="async"'}>`:dish(r,cls);
+const pic=(r,cls)=>r.photo?`<img class="${cls?'art':''}" src="${esc(r.photo)}" alt="">`:IMG.has(r.id)?`<img class="${cls?'art':''}" src="${window.PD?.[r.id]||`img/${r.id}.jpg`}" alt="" ${cls?'':'loading="lazy" decoding="async"'}>`:dish(r,cls);
 // ---- her own recipes
 const A0={K:'b;base #c23a1e;chunk #fff6e6;ring',J:'b;rice;slice #8a4a1f;ring',S:'k;base #c9662f;chunk #f0d59a;leaf #4c8a3a',W:'p;noodle #f0d59a;chunk #c5341e;leaf #3e7d3a',D:'p;cookie #c98d4e'};
 const own=o=>({nat:'',tip:'',src:'O',rate:'',...o,own:1,hot:!!o.hot,veg:!!o.veg||o.type=='dessert',art:A0[o.type=='dessert'?'D':o.reg]});
